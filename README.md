@@ -1073,15 +1073,15 @@ graficele din `results/` și secțiunea „Ce am învățat”.
 | 32–45 | Tabelul cu modelele, graficul cu progresul tău și linkul spre GitHub |
 
 **6. Postarea pe LinkedIn (șablon):**
-> Stăteam cocoșat la laptop 60% din zi. Așa că am construit un model ML care mă supraveghează. 🪑
+> Stăteam cocoșat la laptop [X]% din zi. Așa că am construit un model ML care mă supraveghează. 🪑
 >
-> 🔹 Am strâns propriul set de date: X cadre de la 5 persoane
+> 🔹 Am strâns propriul set de date: [X] cadre de la [N] persoane (acum: ~11.200 de cadre, 2 persoane)
 > 🔹 Am comparat 3 modele, testate pe persoane pe care modelul nu le-a văzut
 > 🔹 Am aflat că testarea aleatorie dădea un fals 0.97, care scădea la 0.41 pe date noi (data leakage!)
 > 🔹 Am aplicat tehnici de la cursul de Prelucrarea Imaginilor (CLAHE, filtre median/medie)
->   ca să meargă și seara: acuratețea la lumină slabă a crescut de la 0.52 la 0.81
+>   ca să meargă și seara: acuratețea la lumină slabă a crescut de la [X] la [Y] *(cifrele din Ziua 8)*
 >
-> După 2 săptămâni de folosire: de la 40% la 70% din timp cu postură corectă.
+> După 2 săptămâni de folosire: de la [X]% la [Y]% din timp cu postură corectă *(cifrele din Ziua 9)*.
 > Cod: [link GitHub]
 > #MachineLearning #ComputerVision #Python
 
