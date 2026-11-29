@@ -160,7 +160,7 @@ La sfârșitul celor 10 zile trebuie să ai:
 | 4 | Matricea de confuzie și importanța caracteristicilor | `results/*.png` |
 | 5 | Experimentul de robustețe (întuneric, zgomot, blur) cu și fără preprocesare | `results/robustete.png` |
 | 6 | Graficul cu progresul tău zilnic | `results/progres.png` |
-| 7 | Cod pe GitHub, cu README, plus video de 45 de secunde pe LinkedIn | — |
+| 7 | Cod pe GitHub, cu README, plus video de 60–90 de secunde pe LinkedIn | — |
 
 Rezultatele mele de acum (o persoană, 2 sesiuni; se actualizează după datele colegilor):
 
@@ -1062,7 +1062,10 @@ Aplicații (toate gratuite):
 **4. Actualizează README-ul** pentru vizitatori: un GIF cu aplicația sus de tot, tabelul cu modelele,
 graficele din `results/` și secțiunea „Ce am învățat”.
 
-**5. Video (aproximativ 45 de secunde, fără să depinzi de sunet):**
+**5. Video (60–90 de secunde, cu facecam și subtitrări):**
+
+> Înregistrez cu **OBS** (ecran + cameră), editez în **CapCut** (tăieturi + subtitrări automate).
+> Subtitrările sunt obligatorii: mulți se uită pe LinkedIn fără sunet.
 
 | Secunde | Ce arăți |
 |---|---|
@@ -1070,7 +1073,7 @@ graficele din `results/` și secțiunea „Ce am învățat”.
 | 3–12 | Te îndrepți și ecranul devine verde. Scheletul desenat pe corp. |
 | 12–22 | Pipeline-ul: cameră → puncte → caracteristici → model → alertă |
 | 22–32 | Imaginea întuneric / CLAHE și graficul de robustețe |
-| 32–45 | Tabelul cu modelele, graficul cu progresul tău și linkul spre GitHub |
+| 32–60 | Diagrama de arhitectură, tabelul cu modelele (aleator vs persoană nouă) și linkul spre GitHub |
 
 **6. Postarea pe LinkedIn (șablon):**
 > Stăteam cocoșat la laptop [X]% din zi. Așa că am construit un model ML care mă supraveghează. 🪑
