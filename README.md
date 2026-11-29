@@ -704,7 +704,15 @@ print("\nModel salvat în models/model.joblib")
   Luăm **mediana ultimelor 7 cadre**, la fel cum filtrul median elimină pixelii „sare și piper”.
 - **Lab 4, filtrul medie:** facem **media probabilităților pe ultimele 15 cadre**, ca să nu „pâlpâie” predicția.
 
-🛠️ **Pași:** creează `src/app.py`:
+🪜 **Construit în 3 pași mici** (fiecare se testează înainte de următorul):
+
+| Pas | Ce adaugi | Ce vezi | Stadiu |
+|---|---|---|---|
+| 1 | camera + `model.predict` pe fiecare cadru | eticheta apare, dar pâlpâie | ✅ |
+| 2 | filtrul median (7 cadre) + media probabilităților (15 cadre) | eticheta e stabilă, cu ~0,5 s întârziere | ⏳ |
+| 3 | cronometrul de 10 s + chenarul verde/roșu + „ÎNDREAPTĂ-TE!” | alerta doar la postură greșită prelungită | ⏳ |
+
+🛠️ **Codul final** (după pasul 3), în `src/app.py`:
 
 ```python
 import time
