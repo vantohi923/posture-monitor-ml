@@ -223,17 +223,19 @@ python src/test_camera.py
 La laborator am lucrat în C++ cu OpenCV. Aici folosim **aceleași funcții**, dar în Python:
 `cv::GaussianBlur(...)` devine `cv2.GaussianBlur(...)`.
 
-| Laborator | Ce am învățat | Unde folosesc în proiect | Ziua |
-|---|---|---|---|
-| **Lab 7, Lab 13**: spații de culoare | `cvtColor`, RGB, HSI, L\*a\*b\* | Camera dă **BGR**, MediaPipe vrea **RGB** | 1 |
-| **Lab 4**: filtrul medie | media pixelilor vecini | **Media în timp** a predicțiilor (ultimele 15 cadre) | 7 |
-| **Lab 5**: filtrul median | elimină zgomotul „sare și piper” | **Mediana în timp** a caracteristicilor (elimină săriturile bruște ale punctelor) | 7 |
-| **Lab 2**: corecția gamma | `s = c · r^γ` | Simulăm **întunericul** în experimentul de robustețe | 8 |
-| **Lab 4**: filtrul gaussian | netezire, blur | Simulăm o cameră **nefocalizată** și reducem zgomotul | 8 |
-| **Lab 3**: egalizarea adaptivă a histogramei | contrast mai bun local | **CLAHE** pentru lumină slabă | 8 |
-| **Lab 13**: egalizare pe luminanță, nu pe R, G, B | egalizarea pe componente strică culorile | CLAHE aplicat doar pe canalul **L** din L\*a\*b\* | 8 |
-| **Lab 10**: binarizare și operații morfologice | `threshold`, `morphologyEx` (închidere) | **Încețoșarea fundalului** pentru video (confidențialitate) | 9 |
-| **Lab 4, Lab 6**: convoluția, Sobel | filtre alese de mână | Explicația pentru CNN la interviu: un CNN **învață singur** filtrele | — |
+| Laborator | Ce am învățat | Unde folosesc în proiect | Ziua | Stadiu |
+|---|---|---|---|---|
+| **Lab 7, Lab 13**: spații de culoare | `cvtColor`, RGB, HSI, L\*a\*b\* | Camera dă **BGR**, MediaPipe vrea **RGB** | 1 | ✅ |
+| **Lab 4**: filtrul medie | media pixelilor vecini | **Media în timp** a predicțiilor (ultimele 15 cadre) | 7 | ⏳ |
+| **Lab 5**: filtrul median | elimină zgomotul „sare și piper” | **Mediana în timp** a caracteristicilor (elimină săriturile bruște ale punctelor) | 7 | ⏳ |
+| **Lab 2**: corecția gamma | `s = c · r^γ` | Simulăm **întunericul** în experimentul de robustețe | 8 | ⏳ |
+| **Lab 4**: filtrul gaussian | netezire, blur | Simulăm o cameră **nefocalizată** și reducem zgomotul | 8 | ⏳ |
+| **Lab 3**: egalizarea adaptivă a histogramei | contrast mai bun local | **CLAHE** pentru lumină slabă | 8 | ⏳ |
+| **Lab 13**: egalizare pe luminanță, nu pe R, G, B | egalizarea pe componente strică culorile | CLAHE aplicat doar pe canalul **L** din L\*a\*b\* | 8 | ⏳ |
+| **Lab 10**: binarizare și operații morfologice | `threshold`, `morphologyEx` (închidere) | **Încețoșarea fundalului** pentru video (confidențialitate) | 9 | ⏳ |
+| **Lab 4, Lab 6**: convoluția, Sobel | filtre alese de mână | Explicația pentru CNN la interviu: un CNN **învață singur** filtrele | — | 📖 |
+
+> ✅ folosit deja în cod · ⏳ urmează · 📖 doar pentru interviu
 
 ---
 
