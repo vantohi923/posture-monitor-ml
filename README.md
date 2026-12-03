@@ -1144,6 +1144,20 @@ Dacă poți răspunde la toate, cunoști proiectul suficient de bine:
 6. De ce regresie logistică și nu Random Forest, deși Random Forest avea scorul mai mare la testarea aleatorie?
 7. De ce mediana în timp pentru caracteristici, dar media pentru probabilități?
 
+<details>
+<summary>💡 Răspunsuri scurte la „De ce?”</summary>
+
+- **4.** Dacă stai mai aproape de cameră, toate distanțele cresc. Împărțind la lățimea umerilor,
+  numerele descriu **forma** posturii, nu distanța față de cameră.
+- **5.** Acuratețea poate păcăli când o clasă e rară. F1 macro face media F1 pe **fiecare clasă**,
+  deci o postură recunoscută prost trage scorul în jos.
+- **6.** Pe sesiuni noi, Random Forest a scăzut de la 0.97 la 0.41 (a învățat pe de rost detalii ale sesiunii),
+  iar regresia logistică a rămas la 0.65. Contează scorul pe **date noi**, nu pe cele amestecate.
+- **7.** Mediana **ignoră** un cadru greșit (un punct care „sare”), ca filtrul median pentru sare și piper.
+  Probabilitățile se schimbă lin, așa că media lor dă o decizie stabilă, fără să piardă informația.
+
+</details>
+
 **Gândire critică**
 8. Rezultatul cu împărțirea aleatorie era 0.97. De ce nu e corect?
 9. Unde greșește modelul? Ce date ai mai strânge?
