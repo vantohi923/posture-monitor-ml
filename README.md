@@ -1180,6 +1180,19 @@ Dacă poți răspunde la toate, cunoști proiectul suficient de bine:
 12. Ce s-ar întâmpla cu camera pusă mult mai sus sau pentru un om de 2 m?
 13. Ce ai face diferit în versiunea 2? (de ex.: CNN pe imagine, mai mulți oameni, calibrare personală)
 
+<details>
+<summary>💡 Răspunsuri scurte la 11–13</summary>
+
+- **11.** Egalizând separat R, G și B, fiecare canal se întinde altfel și **culorile se strică**. În L\*a\*b\*,
+  luminozitatea e doar în canalul **L**: îmbunătățesc contrastul acolo și las culorile (a, b) neatinse (Lab 13).
+- **12.** Unghiul se schimbă: de sus, capul pare mai jos față de umeri chiar dacă stai drept. Normalizarea la
+  lățimea umerilor rezolvă **distanța**, nu **unghiul**. Soluții: date cu mai multe poziții ale camerei,
+  oameni de înălțimi diferite, sau o **calibrare** de câteva secunde la pornire („stai drept”).
+- **13.** Calibrare personală la pornire; date de la mai mulți oameni și din mai multe camere; caracteristici
+  care folosesc și coatele sau spatele; un model care ține cont de **secvența** de cadre, nu doar de cadrul curent.
+
+</details>
+
 **Teorie legată de proiect**
 14. Ce e overfitting-ul? L-ai întâlnit?
 15. Ce e o convoluție? Care e legătura dintre Sobel și un CNN?
