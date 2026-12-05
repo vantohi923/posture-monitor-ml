@@ -1163,6 +1163,19 @@ Dacă poți răspunde la toate, cunoști proiectul suficient de bine:
 9. Unde greșește modelul? Ce date ai mai strânge?
    - Bonus: când ai adăugat a doua persoană, scorul a scăzut. De ce e de fapt un semn bun?
 10. Ce e mai grav aici: o alertă falsă sau o postură greșită care nu e detectată?
+
+<details>
+<summary>💡 Răspunsuri scurte la 8–10</summary>
+
+- **8.** Cadrele vecine dintr-un video sunt aproape identice. Amestecate, unul ajunge la antrenare și
+  „geamănul” lui la test, deci modelul doar recunoaște ce a văzut (**data leakage**). Testul corect e pe o
+  persoană sau sesiune nevăzută.
+- **9.** Cel mai des confundă **cocoșat cu drept** (diferența e de câțiva centimetri). Am strâns țintit mai
+  multe cadre de „puțin cocoșat” și date de la o a doua persoană; urmează mai mulți colegi.
+- **10.** **Alerta falsă** e mai gravă: dacă aplicația te ceartă degeaba, o închizi. De aceea alerta vine doar
+  după **10 secunde** de postură greșită și deciziile sunt netezite în timp.
+
+</details>
 11. De ce CLAHE pe canalul L și nu pe R, G, B?
 12. Ce s-ar întâmpla cu camera pusă mult mai sus sau pentru un om de 2 m?
 13. Ce ai face diferit în versiunea 2? (de ex.: CNN pe imagine, mai mulți oameni, calibrare personală)
