@@ -1197,6 +1197,17 @@ Dacă poți răspunde la toate, cunoști proiectul suficient de bine:
 14. Ce e overfitting-ul? L-ai întâlnit?
 15. Ce e o convoluție? Care e legătura dintre Sobel și un CNN?
 
+<details>
+<summary>💡 Răspunsuri scurte la 14–15</summary>
+
+- **14.** Overfitting = modelul învață **pe de rost** datele de antrenare și merge prost pe date noi. Da:
+  Random Forest avea 0.97 pe cadre amestecate, dar doar 0.41 pe o sesiune nouă.
+- **15.** Convoluția = pui un nucleu mic (de ex. 3×3) peste fiecare pixel și faci suma ponderată a vecinilor.
+  **Sobel** e un nucleu ales de mână, care găsește margini (Lab 6). Un **CNN** are aceleași convoluții, dar
+  **învață singur** valorile nucleelor din date, deci poate descoperi și margini, și forme mai complexe.
+
+</details>
+
 ---
 
 *Proiect realizat în cadrul pregătirii pentru un post de Junior ML Engineer.
