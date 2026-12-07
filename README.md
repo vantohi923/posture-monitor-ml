@@ -1138,6 +1138,22 @@ Dacă poți răspunde la toate, cunoști proiectul suficient de bine:
 2. Ce face MediaPipe și ce face modelul tău?
 3. Cum ai strâns și etichetat datele? Câte exemple ai?
 
+<details>
+<summary>💡 Răspunsuri scurte la 1–3</summary>
+
+- **1.** *Problema:* stăm cocoșați la laptop fără să ne dăm seama. *Soluția:* o aplicație care folosește
+  doar camera. MediaPipe găsește 33 de puncte pe corp, eu calculez 6 caracteristici, iar un model antrenat
+  de mine spune drept / cocoșat / aplecat. *Lecția principală:* testarea aleatoare dădea 0.97 fals; pe date
+  noi scorul real e mult mai mic, așa că am ales modelul care generalizează. *Extra:* tehnici din laborator
+  (filtre median/medie, CLAHE) ca să meargă stabil și la lumină slabă.
+- **2.** **MediaPipe** (pre-antrenat, de la Google) găsește **unde** sunt nasul, urechile, umerii.
+  **Modelul meu** decide **ce postură** e, din numerele calculate din acele puncte.
+- **3.** Cu `collect_data.py`: stau în fața camerei și apăs 1 / 2 / 3 pentru postura în care sunt;
+  fiecare cadru devine un rând în CSV. Acum: **~11.200 de cadre**, de la **2 persoane**, din mai multe sesiuni
+  (zi, seară, sesiuni țintite pe „cocoșat”).
+
+</details>
+
 **De ce?**
 4. De ce ai împărțit distanțele la lățimea umerilor?
 5. De ce F1 macro și nu doar acuratețe?
