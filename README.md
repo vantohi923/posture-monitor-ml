@@ -1102,6 +1102,22 @@ graficele din `results/` și secțiunea „Ce am învățat”.
 
 ---
 
+## 📝 Jurnal de progres
+
+| Data | Ce am făcut |
+|---|---|
+| 1 nov | Plan, mediu Python, MediaPipe Pose și primul test cu camera |
+| 3 nov | Cele 6 caracteristici de postură, normalizate la lățimea umerilor |
+| 4–5 nov | Scriptul de colectare: etichete cu tastele 1/2/3, CSV și imagini |
+| 9 nov | Explorarea datelor: medii pe posturi și boxplot-uri |
+| 13 nov | Comparația a 3 modele; am descoperit **data leakage** (0.97 fals vs 0.41 real) |
+| 14 nov | Analiza erorilor (matrice de confuzie, importanța caracteristicilor), modelul salvat |
+| 15 nov | Aplicația live, prima versiune |
+| 21–22 nov | Date țintite pentru „cocoșat” și **a doua persoană**: prima testare pe o persoană nouă |
+| *urmează* | Filtrele și alerta (Ziua 7), robustețea cu tehnicile din laborator (Ziua 8), mai mulți colegi |
+
+---
+
 ## 📖 Dicționar ML
 
 | Termen | Pe înțelesul tuturor |
