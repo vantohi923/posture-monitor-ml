@@ -551,6 +551,13 @@ plt.show()
 - **Clase echilibrate:** dacă 90% din date ar fi „drept”, un model care spune mereu „drept” ar avea 90% acuratețe și ar fi inutil.
 - **Boxplot:** arată rapid dacă o caracteristică separă clasele.
 
+🔎 **Ce am observat eu în date:**
+- `cap_umeri` și `nas_umeri` separă clar **drept** de celelalte: când stai drept, capul e mult deasupra umerilor.
+- `latime_umeri` separă **aplecat**: când te apleci spre ecran, umerii par mai lați (ești mai aproape de cameră).
+- `adancime_cap` (coordonata z) e foarte zgomotoasă și aproape nu ajută; MediaPipe doar **estimează** adâncimea.
+- Seara am stat mai aproape de cameră și `latime_umeri` a crescut și la „drept” (0.47 → 0.54).
+  Asta explică, în Ziua 5, de ce Random Forest pică pe o sesiune nouă.
+
 ---
 
 ### Ziua 5 – Antrenăm și comparăm modele (cea mai importantă zi!)
