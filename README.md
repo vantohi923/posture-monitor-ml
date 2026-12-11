@@ -626,6 +626,19 @@ Rulează: `python src/train.py`
 - **F1 macro:** media F1 pe toate clasele. E mai corect decât acuratețea când clasele nu sunt perfect echilibrate.
 - **Data leakage** (scurgere de date): testul conține informații din antrenare. **Cea mai bună poveste pentru interviu.**
 
+🔎 **Ce mi-a ieșit mie** (o persoană, 2 sesiuni, testat pe sesiunea nevăzută):
+
+```
+Model                                      Aleator (GRESIT)   Grupuri noi (CORECT)
+Baseline (clasa cea mai frecventa)                     0.17                   0.17
+Regresie logistica                                     0.86                   0.65
+Random Forest                                          0.97                   0.41
+```
+
+- Random Forest pare cel mai bun (0.97), dar pe o sesiune nouă e **cel mai slab** (0.41): a învățat pe de rost
+  detalii ale fiecărei sesiuni, de exemplu cât de aproape stăteam de cameră.
+- Regresia logistică e mai simplă, dar **generalizează** mai bine, așa că pe ea o aleg în Ziua 6.
+
 ---
 
 ### Ziua 6 – Analiza erorilor și salvarea modelului
