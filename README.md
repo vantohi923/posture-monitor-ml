@@ -715,6 +715,20 @@ print("\nModel salvat în models/model.joblib")
 - **Permutation importance:** amesteci o coloană și vezi cât scade scorul. Merge la orice model,
   nu doar la Random Forest (care are `feature_importances_` gata calculat).
 
+🔎 **Ce mi-a ieșit mie** (o persoană, 2 sesiuni, fiecare sesiune prezisă de un model care n-a văzut-o):
+
+| Postura | Precision | Recall | F1 |
+|---|---|---|---|
+| aplecat | 0.76 | 0.62 | 0.68 |
+| cocoșat | 0.64 | 0.57 | **0.60** |
+| drept | 0.68 | 0.88 | 0.77 |
+
+- Cea mai mare confuzie: **940** de cadre „cocoșat” prezise ca „drept”. Diferența e de câțiva centimetri.
+- „Drept” are recall mare (0.88): modelul tinde să spună „drept” când nu e sigur.
+- **Ce am făcut cu asta:** am înregistrat țintit ~1.000 de cadre de „puțin cocoșat”, apoi o a doua persoană.
+  Pe persoană nouă scorul a scăzut (vezi [Rezultatul final](#-rezultatul-final)), deci următorul pas
+  e date de la mai mulți oameni.
+
 ---
 
 ### Ziua 7 – Aplicația live 🎉
