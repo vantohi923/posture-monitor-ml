@@ -505,6 +505,18 @@ cv2.destroyAllWindows()
 | `IndentationError: unexpected indent` după o înregistrare | am apăsat `0` când era activ VS Code, nu fereastra camerei, și cifra a ajuns în cod | **dă click pe fereastra camerei** înainte să apeși 1/2/3/0/q |
 | Contorul nu crește deși ai apăsat 1/2/3 | umerii nu se văd (ieși din cadru sau ești prea aproape) | dă-te puțin înapoi, ca umerii să fie în imagine |
 
+🔎 **Ce am strâns până acum** (datele rămân doar pe laptop):
+
+| Persoană | Sesiune | Drept | Cocoșat | Aplecat | Total |
+|---|---|---|---|---|---|
+| eu | acasă, zi | 2.507 | 2.516 | 2.554 | 7.577 |
+| eu | acasă, seară | 634 | 432 | 555 | 1.621 |
+| eu | țintit pe „cocoșat” (2 sesiuni) | 252 | 1.018 | — | 1.270 |
+| frate | acasă, zi | 251 | 264 | 231 | 746 |
+| **Total** | | **3.644** | **4.230** | **3.340** | **11.214** |
+
+> Cele două sesiuni țintite au apărut după analiza erorilor din Ziua 6. Următorul pas: 3–4 colegi, ~1.000 de cadre fiecare.
+
 ---
 
 ### Ziua 4 – Mai multe date și prima privire asupra lor
