@@ -409,6 +409,19 @@ Stai drept, apoi cocoșat, și urmărește cum se schimbă numerele.
 - **Feature engineering:** alegi numere cu sens fizic din datele brute.
 - **Normalizarea** face modelul să funcționeze indiferent de distanța față de cameră.
 
+🔎 **Valorile medii din datele mele** (11.214 cadre, 2 persoane):
+
+| Caracteristică | Drept | Cocoșat | Aplecat | Ce înseamnă |
+|---|---|---|---|---|
+| `cap_umeri` | **0.79** | 0.68 | 0.65 | capul coboară spre umeri când te cocoșezi |
+| `nas_umeri` | **0.72** | 0.56 | 0.49 | nasul coboară și mai mult, pentru că și capul se înclină |
+| `latime_umeri` | 0.48 | 0.50 | **0.57** | umerii par mai lați când te apleci spre cameră |
+| `diferenta_umeri` | −0.03 | 0.02 | −0.03 | aproape 0: nu stau strâmb într-o parte |
+| `diferenta_urechi` | −0.04 | −0.03 | −0.02 | aproape 0: capul nu e înclinat lateral |
+| `adancime_cap` | −1.21 | −1.23 | −1.17 | aproape la fel: z-ul estimat nu ajută |
+
+> Predicția din „Gata când” s-a confirmat: `cap_umeri` scade la cocoșat, iar `latime_umeri` crește la aplecat.
+
 ---
 
 ### Ziua 3 – Strângem date (setul de date propriu)
