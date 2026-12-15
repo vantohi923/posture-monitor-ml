@@ -330,6 +330,18 @@ cv2.destroyAllWindows()
 - MediaPipe Pose este un model **pre-antrenat**: primește o imagine și returnează 33 de puncte (x, y, z, vizibilitate).
 - `x` și `y` sunt între 0 și 1 (procent din lățimea și înălțimea imaginii), iar `y` crește **în jos**.
 
+🔎 **Cât de „greu” e proiectul** (măsurat pe laptopul meu):
+
+| Ce | Dimensiune |
+|---|---|
+| Modelul MediaPipe Pose (`pose_landmarker_full.task`) | 9,4 MB |
+| Biblioteca MediaPipe | 69 MB |
+| Toate bibliotecile (`venv`) | 366 MB |
+| **Modelul meu antrenat** (`model.joblib`) | **2 KB** |
+
+> Totul rulează **local, pe CPU**, fără placă video și fără să trimită imagini pe internet,
+> deci e bun și pentru confidențialitate.
+
 ---
 
 ### Ziua 2 – Caracteristicile (din puncte în numere)
