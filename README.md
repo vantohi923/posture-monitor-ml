@@ -152,15 +152,15 @@ flowchart TB
 
 La sfârșitul celor 10 zile trebuie să ai:
 
-| # | Ce | Unde |
-|---|---|---|
-| 1 | Aplicație live care detectează postura și dă alerte | `src/app.py` |
-| 2 | Set de date propriu (CSV), de la tine și 3–5 colegi | `data/` |
-| 3 | Comparația a 3 modele, cu evaluare **pe persoane noi** | `src/train.py` |
-| 4 | Matricea de confuzie și importanța caracteristicilor | `results/*.png` |
-| 5 | Experimentul de robustețe (întuneric, zgomot, blur) cu și fără preprocesare | `results/robustete.png` |
-| 6 | Graficul cu progresul tău zilnic | `results/progres.png` |
-| 7 | Cod pe GitHub, cu README, plus video de 60–90 de secunde pe LinkedIn | — |
+| # | Ce | Unde | Stadiu |
+|---|---|---|---|
+| 1 | Aplicație live care detectează postura și dă alerte | `src/app.py` | 🔄 predicția live merge; urmează filtrele și alerta |
+| 2 | Set de date propriu (CSV), de la tine și 3–5 colegi | `data/` | 🔄 2 persoane, 11.214 cadre |
+| 3 | Comparația a 3 modele, cu evaluare **pe persoane noi** | `src/train.py` | ✅ |
+| 4 | Matricea de confuzie și importanța caracteristicilor | `results/*.png` | ✅ |
+| 5 | Experimentul de robustețe (întuneric, zgomot, blur) cu și fără preprocesare | `results/robustete.png` | ⏳ Ziua 8 |
+| 6 | Graficul cu progresul tău zilnic | `results/progres.png` | ⏳ Ziua 9 |
+| 7 | Cod pe GitHub, cu README, plus video de 60–90 de secunde pe LinkedIn | — | 🔄 GitHub ✅, video ⏳ |
 
 Rezultatele mele de acum (o persoană, 2 sesiuni; se actualizează după datele colegilor):
 
