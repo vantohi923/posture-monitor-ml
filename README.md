@@ -132,11 +132,11 @@ flowchart TB
 |---|---|---|
 | 📷 → 🦴 | MediaPipe (gata antrenat) îmi dă 33 de puncte; eu nu antrenez detecția | 33 de puncte |
 | 📐 | Din puncte calculez 6 numere, **împărțite la lățimea umerilor**, ca să nu conteze distanța față de cameră | 6 caracteristici |
-| 🏷️ | Mi-am făcut **propriul set de date**: apăs 1/2/3 în timp ce stau drept / cocoșat / aplecat | ~9.200 de rânduri, 2 sesiuni |
-| 🔍 | Boxplot-urile arată că `cap_umeri` separă „drept”, iar `latime_umeri` separă „aplecat” | — |
+| 🏷️ | Mi-am făcut **propriul set de date**: apăs 1/2/3 în timp ce stau drept / cocoșat / aplecat | 11.214 rânduri, 2 persoane, 5 sesiuni |
+| 🔍 | Boxplot-urile arată că `cap_umeri` separă „drept”, iar `latime_umeri` separă „aplecat” | `cap_umeri`: 0.79 drept vs 0.68 cocoșat |
 | ⚖️ | Testarea **aleatoare minte** (cadre vecine aproape identice); testez pe **grupuri nevăzute** | Random Forest 0.97 → **0.41** |
-| ⚖️ | Aleg **regresia logistică**: mai simplă, dar generalizează mai bine | F1 **0.65** pe grupuri noi |
-| 📉 | Matricea de confuzie: cel mai des confundă **cocoșat cu drept** | acuratețe 0.69 |
+| ⚖️ | Aleg **regresia logistică**: mai simplă, dar generalizează mai bine | F1 **0.65** pe o sesiune nouă (1 persoană) |
+| 📉 | Matricea de confuzie: cel mai des confundă **cocoșat cu drept** | 940 de cadre cocoșat → drept |
 | 💾 | Antrenez pe toate datele și salvez modelul | `model.joblib` |
 | 🧹 📊 | Live: **mediană** pe caracteristici (Lab 5) și **medie** pe probabilități (Lab 4), ca să nu pâlpâie | 7 și 15 cadre |
 | ⏱️ | Alertă doar dacă postura greșită ține **peste 10 secunde** | 10 s |
