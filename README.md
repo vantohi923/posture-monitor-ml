@@ -38,7 +38,7 @@ ne cocoșăm sau ne apropiem prea mult de ecran, ceea ce duce la dureri de spate
 
 ## 🚀 Rulare rapidă
 
-Pentru cine vrea să încerce proiectul (Windows, Python 3.13):
+Pentru cine vrea să încerce proiectul (Windows, Python 3.13, cameră web):
 
 ```bash
 git clone https://github.com/vantohi923/posture-monitor-ml.git
