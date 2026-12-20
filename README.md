@@ -206,6 +206,7 @@ Rezultatele mele de acum (o persoană, 2 sesiuni; se actualizează după datele 
 ```
 ProiectML/
 ├── README.md
+├── COD_EXPLICAT.md        # fiecare fișier și fiecare funcție, explicate pe rând
 ├── requirements.txt
 ├── .gitignore
 ├── src/
@@ -225,6 +226,8 @@ ProiectML/
 ├── sessions/               # jurnalul de utilizare (pentru statistici)
 └── results/                # grafice pentru README și LinkedIn
 ```
+
+> 🧩 Vrei să înțelegi codul linie cu linie? Vezi [COD_EXPLICAT.md](COD_EXPLICAT.md).
 
 **Regulă:** toate scripturile se rulează **din folderul principal** `ProiectML`, de exemplu:
 ```bash
@@ -797,8 +800,8 @@ print("\nModel salvat în models/model.joblib")
 | Pas | Ce adaugi | Ce vezi | Stadiu |
 |---|---|---|---|
 | 1 | camera + `model.predict` pe fiecare cadru | eticheta apare, dar pâlpâie | ✅ |
-| 2 | filtrul median (7 cadre) + media probabilităților (15 cadre) | eticheta e stabilă, cu ~0,5 s întârziere | ⏳ |
-| 3 | cronometrul de 10 s + chenarul verde/roșu + „ÎNDREAPTĂ-TE!” | alerta doar la postură greșită prelungită | ⏳ |
+| 2 | filtrul median (7 cadre) + media probabilităților (15 cadre) | eticheta e stabilă, cu ~0,5 s întârziere | ✅ |
+| 3 | cronometrul de 10 s + chenarul verde/roșu + „ÎNDREAPTĂ-TE!” | alerta doar la postură greșită prelungită | ✅ |
 
 🛠️ **Codul final** (după pasul 3), în `src/app.py`:
 
@@ -1170,6 +1173,35 @@ graficele din `results/` și secțiunea „Ce am învățat”.
 | 12–22 | Pipeline-ul: cameră → puncte → caracteristici → model → alertă |
 | 22–32 | Imaginea întuneric / CLAHE și graficul de robustețe |
 | 32–60 | Diagrama de arhitectură, tabelul cu modelele (aleator vs persoană nouă) și linkul spre GitHub |
+
+🎬 **Diagrama pentru video** (simplă, se înțelege în câteva secunde; cercurile apar pe rând cât vorbești):
+
+```mermaid
+flowchart LR
+    subgraph OFF["O SINGURĂ DATĂ · antrenez modelul"]
+        direction LR
+        N1(("2<br/>persoane")) --- N2(("33<br/>puncte")) --- N3(("6<br/>numere")) --- N4(("11.214<br/>cadre")) --- N5(("3 modele<br/>0.97 → 0.41"))
+    end
+    subgraph LIVE["ÎN TIMP REAL · aplicația"]
+        direction LR
+        L1(("📷<br/>cameră")) --- L2(("33<br/>puncte")) --- L3(("6<br/>numere")) --- L4(("filtre<br/>7 · 15"))
+    end
+    N5 -- antrenez --- M(("MODEL<br/>2 KB"))
+    L4 -- decide postura --- M
+    M -- "greșit > 3 s" --- A(("🚨<br/>chenar<br/>roșu"))
+```
+
+🗣️ **Scenariul (~55 de secunde):**
+
+| Secunde | Ce arăți | Ce spui |
+|---|---|---|
+| 0–6 | demo: te cocoșezi, chenarul devine roșu | „Stau cocoșat… și după 3 secunde aplicația mă atenționează. Hai să-ți arăt cum funcționează.” |
+| 6–22 | rândul de sus: 2 → 33 → 6 → 11.214 | „Întâi mi-am strâns propriile date: eu și fratele meu, în fața camerei. MediaPipe găsește 33 de puncte pe corp, iar eu le transform în 6 numere, de exemplu cât de sus e capul față de umeri. Am etichetat peste 11.000 de cadre.” |
+| 22–35 | 3 modele → MODEL | „Am comparat 3 modele. Pe cadre amestecate, Random Forest părea aproape perfect: 0.97. Pe o sesiune nouă a scăzut la 0.41. Așa am învățat ce e data leakage și am ales regresia logistică, care generalizează mai bine.” |
+| 35–50 | rândul de jos → chenar roșu | „Live, drumul e același. Ca să nu pâlpâie, folosesc filtre din laboratorul de Prelucrarea Imaginilor: mediana pe 7 cadre și media pe 15. Dacă stai greșit peste 3 secunde, chenarul devine roșu.” |
+| 50–58 | toată diagrama + link GitHub | „Totul rulează local, pe laptop, iar modelul meu are 2 KB. Urmează să meargă și la lumină slabă. Codul e pe GitHub.” |
+
+> Repetă scenariul de 3–4 ori înainte, ca să sune natural, nu citit.
 
 **6. Postarea pe LinkedIn (șablon):**
 > Stăteam cocoșat la laptop [X]% din zi. Așa că am construit un model ML care mă supraveghează. 🪑
