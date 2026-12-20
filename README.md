@@ -14,6 +14,7 @@
    - [Rulare rapidă](#-rulare-rapidă)
 2. [Cum funcționează (pe scurt)](#-cum-funcționează-pe-scurt)
 3. [Arhitectura: ce am construit (Ziua 1–7)](#-arhitectura-ce-am-construit-ziua-17)
+   - [Confidențialitate și date](#-confidențialitate-și-date)
 4. [Rezultatul final](#-rezultatul-final)
 5. [Structura proiectului](#-structura-proiectului)
 6. [Legătura cu laboratoarele de Prelucrarea Imaginilor](#-legătura-cu-laboratoarele-de-prelucrarea-imaginilor)
@@ -145,6 +146,20 @@ flowchart TB
 > pe date strânse, iar aplicația rulează **în timp real** și doar încarcă modelul. Important e ca
 > ambele să calculeze caracteristicile **la fel** (același `features.py`), altfel modelul primește
 > altceva decât a învățat.
+
+---
+
+## 🔒 Confidențialitate și date
+
+Proiectul folosește imagini cu oameni, așa că am stabilit câteva reguli:
+
+| Regulă | Cum o respect |
+|---|---|
+| Datele nu ajung pe internet | tot folderul `data/` (CSV-uri și imagini) e în `.gitignore` |
+| Fără nume reale | fiecare persoană are un pseudonim (de ex. `frate`, `persoana3`) |
+| Doar cu acordul lor | înregistrez pe cineva doar dacă a fost de acord și știe la ce folosesc datele |
+| Imaginea nu pleacă de pe laptop | MediaPipe și modelul meu rulează local; nu trimit cadre nicăieri |
+| Se salvează puțin | în CSV doar 6 numere pe cadru; imagini doar 1 din 15 rânduri, pentru Ziua 8 |
 
 ---
 
