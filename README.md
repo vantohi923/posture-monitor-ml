@@ -4,7 +4,7 @@
 > Modelul ML e antrenat pe date strânse de mine, iar tehnicile de la cursul de
 > **Prelucrarea Imaginilor** sunt folosite ca să meargă bine și la lumină slabă.
 
-**Stadiu:** ✅ Ziua 1–6 (detecție, caracteristici, date, comparație modele, analiza erorilor) · 🔄 Ziua 7 (aplicația live: predicția pe fiecare cadru e gata; urmează filtrele și alerta) · ⏳ Ziua 8–10
+**Stadiu:** ✅ Ziua 1–7 (detecție, caracteristici, date, comparație modele, analiza erorilor, aplicația live cu filtre și alertă) · ⏳ Ziua 8–10
 
 ---
 
@@ -1232,7 +1232,7 @@ flowchart LR
 | 14 nov | Analiza erorilor (matrice de confuzie, importanța caracteristicilor), modelul salvat |
 | 15 nov | Aplicația live, prima versiune |
 | 21–22 nov | Date țintite pentru „cocoșat” și **a doua persoană**: prima testare pe o persoană nouă |
-| *urmează* | Filtrele și alerta (Ziua 7), robustețea cu tehnicile din laborator (Ziua 8), mai mulți colegi |
+| *urmează* | Robustețea cu tehnicile din laborator (Ziua 8), mai mulți colegi |
 
 ---
 
