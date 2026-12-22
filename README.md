@@ -163,13 +163,28 @@ Proiectul folosește imagini cu oameni, așa că am stabilit câteva reguli:
 
 ---
 
+## 🔗 Backend-ul Java: posture-api
+
+Proiectul are și un server **Java / Spring Boot**, într-un repository separat: **[posture-api](https://github.com/vantohi923/posture-api)**.
+
+```
+app.py (camera + model, local)  ──  perioade de postură, fără imagini  ──►  posture-api (Java)  ──►  PostgreSQL
+                                ◄──  pragul alertei (secunde)  ────────────
+```
+
+- `src/client_api.py` pornește o sesiune pe server, citește pragul alertei și trimite o perioadă de fiecare dată când se schimbă postura, de exemplu `cocosat, 14:32:05, 42 s`.
+- Serverul calculează statistici: `GET /api/stats/daily` → secunde pe fiecare postură și procentul de postură greșită.
+- **Dacă serverul e oprit, aplicația merge normal**, doar că nu se salvează statisticile.
+
+---
+
 ## 🏁 Rezultatul final
 
 La sfârșitul celor 10 zile trebuie să ai:
 
 | # | Ce | Unde | Stadiu |
 |---|---|---|---|
-| 1 | Aplicație live care detectează postura și dă alerte | `src/app.py` | 🔄 predicția live merge; urmează filtrele și alerta |
+| 1 | Aplicație live care detectează postura și dă alerte | `src/app.py` | ✅ filtre în timp + alertă după 3 s; trimite datele la posture-api |
 | 2 | Set de date propriu (CSV), de la tine și 3–5 colegi | `data/` | 🔄 2 persoane, 11.214 cadre |
 | 3 | Comparația a 3 modele, cu evaluare **pe persoane noi** | `src/train.py` | ✅ |
 | 4 | Matricea de confuzie și importanța caracteristicilor | `results/*.png` | ✅ |
@@ -218,6 +233,7 @@ ProiectML/
 │   ├── train.py            # Ziua 5 – antrenăm și comparăm modele
 │   ├── evaluate.py         # Ziua 6 – analiza erorilor, salvăm modelul
 │   ├── app.py              # Ziua 7 – aplicația live
+│   ├── client_api.py       # trimite perioadele de postură la serverul Java (posture-api)
 │   ├── preprocesare.py     # Ziua 8 – tehnicile din laboratoare
 │   ├── robustness.py       # Ziua 8 – experimentul de robustețe
 │   └── stats.py            # Ziua 9 – statistici

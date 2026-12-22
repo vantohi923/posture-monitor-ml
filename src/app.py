@@ -1,15 +1,20 @@
 import time
 from collections import deque
+from datetime import datetime
 
 import cv2
 import joblib
 import numpy as np
 import pandas as pd
 
+from client_api import ClientApi
 from features import NUME_CARACTERISTICI, extrage_caracteristici
 from pose_detector import DetectorCorp
 
-SECUNDE_PANA_LA_ALERTA = 3
+# Legătura cu serverul Java (posture-api). Dacă serverul e oprit, aplicația merge și fără el.
+client = ClientApi()
+client.porneste_sesiune()
+SECUNDE_PANA_LA_ALERTA = client.citeste_prag_alerta(implicit=3)
 
 model = joblib.load("models/model.joblib")
 detector = DetectorCorp()
@@ -21,6 +26,10 @@ ultimele_probabilitati = deque(maxlen=15)    # Lab 4: filtrul medie
 
 # Pasul 3: când a început postura greșită (None = stai drept)
 inceput_postura_gresita = None
+
+# Pentru server: postura de acum și de când durează (trimit perioada când se schimbă)
+postura_curenta = None
+inceput_postura_curenta = None
 
 while True:
     ok, cadru = camera.read()
@@ -43,6 +52,14 @@ while True:
             ultimele_probabilitati.append(model.predict_proba(intrare)[0])
             medie = np.mean(ultimele_probabilitati, axis=0)
             postura = model.classes_[np.argmax(medie)]
+
+    # Când postura se schimbă, trimit la server perioada care tocmai s-a încheiat
+    if postura and postura != postura_curenta:
+        if postura_curenta is not None:
+            durata_perioada = (datetime.now() - inceput_postura_curenta).total_seconds()
+            client.trimite_eveniment(postura_curenta, inceput_postura_curenta, durata_perioada)
+        postura_curenta = postura
+        inceput_postura_curenta = datetime.now()
 
     # Alertă doar dacă postura greșită DUREAZĂ peste SECUNDE_PANA_LA_ALERTA
     if postura and postura != "drept":
@@ -71,3 +88,9 @@ while True:
 
 camera.release()
 cv2.destroyAllWindows()
+
+# La ieșire: trimit ultima perioadă și închid sesiunea pe server
+if postura_curenta is not None:
+    durata_perioada = (datetime.now() - inceput_postura_curenta).total_seconds()
+    client.trimite_eveniment(postura_curenta, inceput_postura_curenta, durata_perioada)
+client.inchide_sesiune()
